@@ -4,6 +4,19 @@ All notable changes to this skill are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the skill uses
 [semantic versioning](https://semver.org/).
 
+## [3.0.0] - 2026-11-25
+
+### Added
+- `tools/lrm_strip.py` — reasoning-model artifact stripper: strips epistemic
+  deliberation markers and diagnoses syllogistic/symmetry/pacing tells.
+- `tools/context_blend.py` — mixed-authorship context extractor: returns the
+  lead/tail around a target span for boundary blending.
+- `tools/evaluate.py` — evaluation harness: fidelity + copy rate + fluency +
+  length ratio in one pass.
+- `tests/test_tools_phase45.py` — 5 unit tests.
+- Documented the optional HIP LoRA adapter path in `references/hip.md` (not
+  integrated; the plain base-model loop already runs iterative paraphrasing).
+
 ## [2.8.0] - 2026-11-25
 
 ### Added

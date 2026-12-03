@@ -61,3 +61,14 @@ Base models need higher temperature than instruct models to sound natural.
   Do not sell this as a detector-beater.
 - **Quality varies.** Base-model paraphrases can be uneven; chunk size, passes,
   and temperature are the tuning knobs.
+
+## HIP LoRA adapter (optional)
+
+The HIP paper pairs a base model with a rank-128 LoRA adapter trained for
+humanization. This is a quality refinement, not a different architecture — the
+plain base-model loop in `scripts/hip.py` already runs iterative paraphrasing.
+It is not integrated here because adapter checkpoints for these specific base
+models have uncertain availability on the Hub, and on a 16 GB machine the plain
+base model already works. To use one when available, run llama.cpp with
+`--lora <adapter.gguf>` alongside the base GGUF, then point `hip.py` at the
+served model. Narrative prose only, always.

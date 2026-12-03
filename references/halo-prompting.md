@@ -34,6 +34,19 @@ pointer manifest that `tools/splice.py` assembles.
    If fidelity is below threshold (exit 2), re-sample the drifted chunk. Use
    `--strict` for factual, legal, or clinical content.
 
+## Supporting modules
+
+- **LRM drafts** — if `router.py` returns `pre: strip_lrm`, run
+  `tools/lrm_strip.py strip` before sampling to purge epistemic markers;
+  `diagnose` confirms whether the draft is LRM-origin at all.
+- **Mixed authorship** — editing a section inside a human document?
+  `tools/context_blend.py --doc … --start … --end …` returns the surrounding
+  `lead`/`tail`; use the `lead` as the base model's continuation prefix so the
+  splice emerges from the author's own voice instead of a clean cut.
+- **Post-hoc evaluation** — `tools/evaluate.py --draft … --output … --claims …
+  [--manifest … --base … --user …]` reports fidelity, copy rate, fluency issues,
+  and length ratio in one pass.
+
 ## Pointer manifest (JSON)
 
 ```json
