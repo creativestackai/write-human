@@ -4,6 +4,17 @@ All notable changes to this skill are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the skill uses
 [semantic versioning](https://semver.org/).
 
+## [2.7.0] - 2026-11-25
+
+### Added
+- `tools/router.py` — classifies draft type and checks the local base-model
+  backend, printing the Tier 1/2 routing decision.
+- `tools/base_sampler.py` — HALO raw-completion sampler (Ollama `raw:true` +
+  OpenAI-compatible `/v1/completions`), N candidate continuations with
+  deterministic span IDs.
+- `tools/splice.py` — pointer-tag splicer: assembles a manifest, computes copy
+  rate `p`, warns when outside `[0.75, 0.90]`.
+
 ## [2.6.0] - 2026-11-25
 
 ### Changed
