@@ -4,10 +4,23 @@ All notable changes to this skill are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the skill uses
 [semantic versioning](https://semver.org/).
 
+## [2.6.0] - 2026-11-25
+
+### Changed
+- Renamed `reference/` → `references/` (plural) and updated all path references.
+- Added two-tier routing to `SKILL.md`: Tier 1 (prompt-only voice) vs Tier 2
+  (HALO tool-backed), with graceful fallback to Tier 1 when no base model is
+  configured.
+- Added `configs/` (`halo_default.yaml`, `hip_narrative.yaml`) and three new
+  references: `voice-rules.md` (Tier 1), `lrm-patterns.md` (reasoning-model),
+  `halo-prompting.md` (Tier 2 orchestrator).
+- Added a narrative-only routing guard to `scripts/hip.py` (`--route` flag +
+  warning), per the HIP safety constraint.
+
 ## [2.5.0] - 2026-11-25
 
 ### Added
-- `scripts/hip.py` and `reference/hip.md`: the base-model regeneration pass
+- `scripts/hip.py` and `references/hip.md`: the base-model regeneration pass
   (Humanization by Iterative Paraphrasing). Runs a draft through a
   locally-served non-instruction-tuned model (Qwen3-8B-Base) to shed
   instruction-tuning fingerprints.
@@ -18,7 +31,7 @@ All notable changes to this skill are documented here. Format follows
 ## [2.4.0] - 2026-11-13
 
 ### Added
-- `reference/voices.md` is now a catalog of five selectable voices: the insider
+- `references/voices.md` is now a catalog of five selectable voices: the insider
   columnist (default), MJ (contrarian essayist), SD (erudite essayist), AA
   (marketing analyst), and combined (the best of all four). The re-voice step
   applies the named voice when the user asks for one.
@@ -28,13 +41,13 @@ All notable changes to this skill are documented here. Format follows
 ### Changed
 - Re-voice is now the emphasized path: the step leads with the confessional-arc
   recipe (contrarian stance, a turn, dry self-aware close, wild rhythm, broken
-  symmetry) and points to `reference/voices.md` as the default for humanize
+  symmetry) and points to `references/voices.md` as the default for humanize
   requests. Voice is taught as the strongest lever, ahead of compression.
 
 ## [2.2.0] - 2026-11-12
 
 ### Added
-- `reference/voices.md`: reusable voice profiles with an insider-columnist
+- `references/voices.md`: reusable voice profiles with an insider-columnist
   register (first-person, anecdotal, historically grounded, dry understatement),
   wired into the re-voice step so the skill can match a specific writer's voice,
   not just strip AI tells.
@@ -60,7 +73,7 @@ instruction-tuning, not "machine-ness").
   non-instruction-tuned base model in short chunks, two or three passes, then
   the voice pass on top. Marked as the strongest available move, with the
   standing caveat that no detector score is guaranteed.
-- `reference/why-detectors-flag-text.md` section 5 now gives the HIP recipe,
+- `references/why-detectors-flag-text.md` section 5 now gives the HIP recipe,
   and section 10 puts base-model paraphrasing first when regeneration is
   possible.
 - Step 2's "Try more than one" is now "Variants, not a first draft": never
@@ -105,7 +118,7 @@ whose result was directional, not significant.
 - **Step 0, routing.** Five draft types (human-written and flagged, assistant
   polish, reasoning-model prose, a passage inside a longer document, a draft
   with a writing sample), each with its own treatment and reference to load.
-- **Reasoning-model tells** (`reference/ai-tells.md` section 11): proof-shaped
+- **Reasoning-model tells** (`references/ai-tells.md` section 11): proof-shaped
   paragraphs, deliberation markers, forced symmetry, discarded hypotheses,
   metronome pacing, with a fidelity-safe fix order. New worked example 5.
 - **Slogan closers and comment bait** (section 12), with the rule that a real
@@ -118,7 +131,7 @@ whose result was directional, not significant.
 - **`scripts/check.py`**: standard-library checker for added numbers, names,
   quotes, or narrator; sentence-length variation; surface tells; distance from
   a writing sample. Tests in `tests/`. `Bash` added to `allowed-tools` for it.
-- **The 2025-26 detectors** in `reference/why-detectors-flag-text.md`:
+- **The 2025-26 detectors** in `references/why-detectors-flag-text.md`:
   RepreGuard, Exons-Detect, AdaDetectGPT, GigaCheck, Pangram 4, agentic
   detection, GECScore, and public-key watermarks, each with what it means for
   a rewrite.
@@ -152,9 +165,9 @@ using no skill. Voice and rhythm behaviour is unchanged.
 ### Changed
 - "Trade vague claims for specific detail" now allows specifics only when the
   draft or user supplies them; "I" only where the draft is first person.
-- `reference/craft-levers.md`: "quantify the pain" and "testimonials" no longer
+- `references/craft-levers.md`: "quantify the pain" and "testimonials" no longer
   coach inventing numbers or quotes.
-- `reference/ai-tells.md`: removed "After" examples that invented sources,
+- `references/ai-tells.md`: removed "After" examples that invented sources,
   dates, and quotes.
 - `examples/before-after.md`: rewritten so no example adds facts.
 - Compact example in `SKILL.md` no longer invents a speaker or a survey.
@@ -182,12 +195,12 @@ First public release.
 ### Added
 - The five-step humanize loop in `SKILL.md`: diagnose, rewrite in three layers
   (lexicon, structure, rhythm), re-voice, adversarial self-audit, read aloud.
-- `reference/why-detectors-flag-text.md`: how detection works (perplexity,
+- `references/why-detectors-flag-text.md`: how detection works (perplexity,
   burstiness, the base-model finding, the false-positive crisis, the SynthID
   watermark caveat).
-- `reference/ai-tells.md`: the pattern catalog with frequency data and
+- `references/ai-tells.md`: the pattern catalog with frequency data and
   before/after fixes, plus an optional quick-scan word list.
-- `reference/craft-levers.md`: the engagement layer (headlines, openings, pain
+- `references/craft-levers.md`: the engagement layer (headlines, openings, pain
   quantification, the "so what" chain, rhythm, testimonials).
 - `examples/before-after.md`: four worked rewrites, including the falsely-flagged
   non-native-English case the skill is built for.

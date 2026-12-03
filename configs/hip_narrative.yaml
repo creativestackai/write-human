@@ -1,0 +1,22 @@
+# HIP (iterative paraphrasing). NARRATIVE PROSE ONLY — never factual, technical,
+# academic, citation-heavy, or instruction-following content. HIP collapses on
+# those: FACTS quality 0.823 -> 0.025, IFEval 0.960 -> 0.190 (Dhingra & Pruthi).
+
+model: qwen3-8b-base                # base checkpoint (HIP LoRA adapter added in Phase 5)
+max_rounds: 3                       # 2..5
+temperature: 0.9
+top_p: 0.95
+
+route_guard:
+  allowed:
+    - narrative
+    - creative
+    - personal_essay
+  forbidden:
+    - factual
+    - technical
+    - academic
+    - citation_heavy
+    - instruction_following
+    - legal
+    - clinical

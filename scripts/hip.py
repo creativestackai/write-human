@@ -7,7 +7,7 @@ strip the instruction-tuning / RLHF fingerprints that AI detectors track. Base
 models lack those artifacts, so their output reads as human to detectors where
 an instruction-tuned rewrite does not.
 
-Requires a base model served by Ollama (setup in reference/hip.md). No Python
+Requires a base model served by Ollama (setup in references/hip.md). No Python
 dependencies — standard library only.
 
 Usage:
@@ -28,6 +28,11 @@ can drift a fact or drop a detail. Treat this as the FIRST stage of the
 write-human pipeline: run hip.py to shed the machine fingerprints, then run the
 voice / self-audit pass from SKILL.md (or ask for missing specifics) to restore
 any lost detail. This is the documented tradeoff of the HIP lever.
+
+Routing constraint (mandatory): NARRATIVE / creative prose only. Never run
+factual, technical, academic, citation-heavy, or instruction-following content
+through HIP — it collapses on those (FACTS quality 0.823 -> 0.025, IFEval
+0.960 -> 0.190). Use the --route flag to acknowledge the draft type.
 """
 
 import argparse
@@ -111,7 +116,15 @@ def main():
     ap.add_argument("--temp", type=float, default=0.9)
     ap.add_argument("--top-p", type=float, default=0.95)
     ap.add_argument("--host", default="http://localhost:11434")
+    ap.add_argument("--route", default="narrative", choices=["narrative", "other"],
+                    help="draft type; only 'narrative' is safe for HIP")
     args = ap.parse_args()
+
+    if args.route != "narrative":
+        sys.stderr.write(
+            "WARNING: HIP is narrative-only. Factual/technical text drops facts "
+            "under HIP (FACTS quality 0.823 -> 0.025). Proceeding as requested.\n"
+        )
 
     if args.input == "-":
         text = sys.stdin.read()

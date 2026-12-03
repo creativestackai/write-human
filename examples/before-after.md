@@ -93,7 +93,7 @@ No buzzwords to strip here. The draft reads as machine-made because it is staged
 **Before:**
 > From a foundational standpoint, moving our support team to asynchronous tickets reduces the pressure of live chat. Upon closer examination, however, the first-quarter numbers complicate this assumption: median first-response time rose from 4 minutes to 3 hours. On the one hand, customer satisfaction held at 91%, which suggests that customers value a complete answer over a fast one. On the other hand, the 14% of tickets marked urgent saw satisfaction fall to 72%, which suggests that speed remains important for a subset of cases. Taken together, these findings indicate that asynchronous support is appropriate for routine tickets, while urgent tickets should retain a live channel.
 
-**Route:** reasoning-model prose. Open `reference/ai-tells.md` section 11.
+**Route:** reasoning-model prose. Open `references/ai-tells.md` section 11.
 
 **Tells:** deliberation markers ("From a foundational standpoint," "Upon closer examination," "Taken together"); proof-shaped paragraph (premise, complication, both hands, synthesis); matched "On the one hand / On the other hand" sentences of the same length and build; five mid-length sentences and nothing else.
 

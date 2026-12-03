@@ -1,0 +1,21 @@
+# HALO base-model orchestration defaults (Dhingra & Pruthi, Sept 2026).
+# Read by the orchestrator; tools/base_sampler.py mirrors these as its defaults.
+
+backend:
+  type: ollama                      # ollama | openai-compatible
+  host: http://localhost:11434      # Ollama API base
+  model: qwen3-8b-base              # MUST be a BASE checkpoint (no -Instruct / -Chat)
+
+sampling:
+  temperature: 1.05
+  top_p: 0.95
+  top_k: 40
+  max_tokens: 256                   # tokens per candidate continuation
+  candidates: 4                     # N candidate continuations per sampler call
+
+budget:
+  max_calls: 30                     # B: max sampler calls per document
+
+copy_target:
+  p_min: 0.75                       # min copy fraction (user + base tokens / total)
+  p_max: 0.90                       # max copy fraction

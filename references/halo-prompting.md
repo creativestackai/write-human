@@ -1,0 +1,62 @@
+# HALO — orchestrator instructions (Tier 2)
+
+The tool-backed path. The orchestrator does **not** emit the final prose. It
+plans, prompts a local base model to *continue* text, selects spans, and emits a
+pointer manifest that `tools/splice.py` assembles.
+
+## Roles
+
+- **Orchestrator (you):** structure, logic, factual accuracy, span selection,
+  pointer manifest. You write only the glue.
+- **Base model (`tools/base_sampler.py`):** emits raw continuations — locally
+  generated, unwatermarked, no instruction-tuning artifacts.
+- **`tools/splice.py`:** assembles the manifest into final text, computes the
+  copy rate `p`, flags bad seams.
+
+## Procedure
+
+1. **Route** — `tools/router.py` classifies the draft (factual/creative/mixed/LRM)
+   and checks the backend. Factual/technical → HALO only. Narrative/creative →
+   HALO (or HIP, which is narrative-only — see `configs/hip_narrative.yaml`).
+2. **Plan** the target structure from the draft's claims. Lock the facts
+   (numbers, names, dates, quotes) before touching anything.
+3. **Sample per segment** — write a *continuation prefix* (the preceding human
+   or context text, or a natural lead-in), call `base_sampler.py` with `N=4`.
+   **Do not** write instruction prompts ("Rewrite this …"). Feed a prefix and
+   let the base model continue.
+4. **Select** the best candidate per segment, or reuse a verbatim span of the
+   user's own text.
+5. **Emit the manifest** — pointers to base samples + user spans + minimal glue.
+6. **Splice** (`splice.py`) and confirm `p ∈ [0.75, 0.90]`. Re-sample if a seam
+   is bad or `p` is out of range.
+7. **Claim gate** (Phase 3) — verify every locked fact survived before returning.
+   Until `claim_gate.py` exists, run the rule-zero audit by hand: no fact,
+   number, name, date, hedge, or condition may change.
+
+## Pointer manifest (JSON)
+
+```json
+{"spans": [
+  {"src": "user", "start": 0, "end": 120},
+  {"src": "base", "sample": "c1", "cand": 2},
+  {"src": "glue", "text": " but "}
+]}
+```
+
+- `src: user` — a verbatim character slice of the user's input text.
+- `src: base` — a candidate from the sampler pool (sample id + candidate index).
+- `src: glue` — the only prose you write, kept minimal.
+
+## Copy rate p
+
+`p = (tokens from user spans + base spans) / total tokens`. High `p` dilutes the
+frontier model's watermark and instruction-tuning artifacts, because the bulk of
+the prose is base-model output or the user's own words. Target 0.75–0.90; going
+above risks near-verbatim reuse, going below means you wrote too much yourself.
+
+## Honest limits
+
+HALO's reported gains are against Pangram 4 (AI score 0.774 → 0.245 at p=0.90),
+not against every detector. This repo's own Clever runs show base-model text can
+still score ~97% there. Do not promise a detector score; benchmark before
+claiming, and prefer human review of spliced seams.

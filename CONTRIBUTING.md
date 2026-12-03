@@ -16,7 +16,7 @@ tuning is ongoing, and real misses are the best signal.
 ### Propose a new tell
 
 If you have an AI pattern the catalog misses, open an issue or PR against
-`reference/ai-tells.md`. Strong proposals include:
+`references/ai-tells.md`. Strong proposals include:
 
 - The pattern, with a real before/after example.
 - Why it reads as AI (rhythm, register, instruction-tuning residue, a specific
@@ -31,7 +31,7 @@ diagnostic, not just words someone dislikes.
 ### Improve an example or the science
 
 Better worked rewrites in `examples/`, or corrections and citations for
-`reference/why-detectors-flag-text.md`, are welcome. For the detection science,
+`references/why-detectors-flag-text.md`, are welcome. For the detection science,
 cite the source.
 
 ## Running the trigger eval
