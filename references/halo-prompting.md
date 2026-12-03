@@ -29,9 +29,10 @@ pointer manifest that `tools/splice.py` assembles.
 5. **Emit the manifest** — pointers to base samples + user spans + minimal glue.
 6. **Splice** (`splice.py`) and confirm `p ∈ [0.75, 0.90]`. Re-sample if a seam
    is bad or `p` is out of range.
-7. **Claim gate** (Phase 3) — verify every locked fact survived before returning.
-   Until `claim_gate.py` exists, run the rule-zero audit by hand: no fact,
-   number, name, date, hedge, or condition may change.
+7. **Claim gate** — before returning, run `tools/claim_gate.py extract` on the
+   draft (at step 2), then `tools/claim_gate.py check` on the spliced output.
+   If fidelity is below threshold (exit 2), re-sample the drifted chunk. Use
+   `--strict` for factual, legal, or clinical content.
 
 ## Pointer manifest (JSON)
 

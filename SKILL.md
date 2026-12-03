@@ -1,6 +1,6 @@
 ---
 name: write-human
-version: 2.7.0
+version: 2.8.0
 description: >-
   Rewrite an existing draft so it reads like a person wrote it, not a model: natural rhythm,
   real voice, concrete detail, and none of the tells AI detectors flag. Use whenever writing
@@ -204,7 +204,7 @@ Read these as needed; they are not all loaded up front. Step 0 tells you which o
 - `references/lrm-patterns.md`: reasoning-model anti-patterns and treatment. Loaded when the draft came from a reasoning model.
 - `references/halo-prompting.md`: Tier 2 orchestrator instructions — the HALO procedure and the pointer-manifest format. Loaded for Tier 2.
 - `configs/halo_default.yaml`, `configs/hip_narrative.yaml`: sampler/copy-rate and HIP routing configs.
-- `tools/`: the HALO backend — `router.py` (route + backend check), `base_sampler.py` (raw-completion sampler, N candidates, span IDs), `splice.py` (pointer-tag splicer + copy-rate `p`).
+- `tools/`: the HALO backend — `router.py` (route + backend check), `base_sampler.py` (raw-completion sampler, N candidates, span IDs), `splice.py` (pointer-tag splicer + copy-rate `p`), `claim_gate.py` (extract locked claims, verify fidelity).
 
 ## A compact example
 

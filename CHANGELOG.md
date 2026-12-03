@@ -4,6 +4,16 @@ All notable changes to this skill are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the skill uses
 [semantic versioning](https://semver.org/).
 
+## [2.8.0] - 2026-11-25
+
+### Added
+- `tools/claim_gate.py` — automated factual-preservation gate. `extract` locks
+  numbers, years, citations, quotes, hedges, and entities before rewriting;
+  `check` scores fidelity after and rejects (exit 2) when below threshold.
+  `--strict` requires 100% survival of numbers and citations for
+  factual/legal/clinical content.
+- `tests/test_claim_gate.py` — 7 unit tests.
+
 ## [2.7.0] - 2026-11-25
 
 ### Added
