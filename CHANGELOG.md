@@ -4,6 +4,15 @@ All notable changes to this skill are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the skill uses
 [semantic versioning](https://semver.org/).
 
+## [3.1.2] - 2026-12-04
+
+### Added
+- ZeroGPT cross-check of the replication samples
+  (`evals/halo/replication/zerogpt_results.json`). ZeroGPT is differentiated
+  (0-100%), not flat-100: it flags the AI draft and 9/12 continuations as AI
+  but false-positives 1/3 human anchors. ZeroGPT and Clever disagree on 8 of
+  16 texts.
+
 ## [3.1.1] - 2026-12-04
 
 ### Changed

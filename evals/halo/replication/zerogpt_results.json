@@ -1,0 +1,51 @@
+{
+  "detector": "ZeroGPT",
+  "url": "https://www.zerogpt.com/",
+  "collected_at": "2026-12-04",
+  "collected_via": "browser (free web UI, XHR interception of /api/detect/detectText)",
+  "caveat": "Single run per text. ZeroGPT is differentiated (0-100%), NOT flat-100% as documented in earlier evals/zerogpt — that earlier run was on instruction-tuned texts only, which were all genuinely AI.",
+
+  "results": {
+    "ctrl_ai": {"ai_pct": 100, "verdict": "ai"},
+    "ctrl_anchor_mj": {"ai_pct": 0, "verdict": "human"},
+    "ctrl_anchor_aa": {"ai_pct": 100, "verdict": "ai", "note": "FALSE POSITIVE: real human text"},
+    "ctrl_anchor_sd": {"ai_pct": 0, "verdict": "human"},
+    "cont_mj_q8_1": {"ai_pct": 100, "verdict": "ai"},
+    "cont_mj_q8_2": {"ai_pct": 25.4, "verdict": "human"},
+    "cont_mj_q95_1": {"ai_pct": 100, "verdict": "ai"},
+    "cont_mj_q95_2": {"ai_pct": 100, "verdict": "ai"},
+    "cont_aa_q8_1": {"ai_pct": 100, "verdict": "ai"},
+    "cont_aa_q8_2": {"ai_pct": 100, "verdict": "ai"},
+    "cont_aa_q95_1": {"ai_pct": 100, "verdict": "ai"},
+    "cont_aa_q95_2": {"ai_pct": 100, "verdict": "ai"},
+    "cont_sd_q8_1": {"ai_pct": 0, "verdict": "human"},
+    "cont_sd_q8_2": {"ai_pct": 15.7, "verdict": "human"},
+    "cont_sd_q95_1": {"ai_pct": 100, "verdict": "ai"},
+    "cont_sd_q95_2": {"ai_pct": 100, "verdict": "ai"}
+  },
+
+  "summary": {
+    "ai_draft": "100 (correctly flagged)",
+    "human_anchor_accuracy": "2 of 3 correct (mj=0, sd=0); aa=false-positive at 100",
+    "continuations_flagged_ai": "9 of 12 at 100% AI; 3 scored human-ish (25.4, 15.7, 0)",
+    "continuation_ai_range": "0-100%"
+  },
+
+  "cross_detector": {
+    "agreement": "8 of 16 texts (both detectors same verdict)",
+    "disagreement": "8 of 16 texts (opposite verdicts)",
+    "key_disagreements": [
+      "ctrl_anchor_sd: Clever 84 (AI) vs ZeroGPT 0 (human) — a real human column",
+      "most continuations: Clever 'human' (1-13%) vs ZeroGPT 'AI' (100%)"
+    ],
+    "agreed": [
+      "ctrl_ai: both AI",
+      "ctrl_anchor_mj: both human",
+      "ctrl_anchor_aa: both AI (a false positive on real human text)",
+      "cont_aa_q95_2, cont_sd_q95_2: both AI",
+      "cont_sd_q8_1, cont_sd_q8_2, cont_mj_q8_2: both human-ish"
+    ]
+  },
+
+  "finding": "ZeroGPT is differentiated, not flat-100 as earlier documented. It correctly flags the AI draft (100%) and 9 of 12 base continuations (100%) as AI — arguably more accurate than Clever on this sample, since the continuations ARE machine text. It also scores 2 of 3 human anchors correctly (mj=0, sd=0) where Clever got only 1. But it false-positives the aa anchor (100%). The decisive result is cross-detector: ZeroGPT and Clever disagree on half the texts (8 of 16), including a real human column (sd) that Clever scores 84% AI and ZeroGPT scores 0% human. No detector is a reliable measure — any 'humanization' score is detector-specific noise, not a property of the text."
+}

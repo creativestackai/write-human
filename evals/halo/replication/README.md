@@ -85,3 +85,29 @@ output safe to ship.
 - 2 continuations per anchor-model pair, raw completion (no instruction prompt),
   temperature 1.05, truncated to the last complete sentence.
 - Single Clever run per text. Scores are probability and vary run to run.
+
+## ZeroGPT cross-check (same 16 texts)
+
+| text | Clever AI% | ZeroGPT AI% | verdicts |
+| --- | --- | --- | --- |
+| ctrl_ai (AI draft) | 99 | 100 | both AI ✓ |
+| ctrl_anchor_mj (human) | 14 | 0 | both human ✓ |
+| ctrl_anchor_aa (human) | 69 | 100 | both AI — **false positive** |
+| ctrl_anchor_sd (human) | 84 | 0 | **disagree** |
+| cont_* (12 continuations) | 1–64 | 0–100 | **disagree on 7 of 12** |
+
+**The two detectors contradict each other on half the samples (8 of 16).**
+
+- ZeroGPT correctly flags the AI draft (100%) and **9 of 12 continuations as AI**
+  (which is arguably *more* correct than Clever — the continuations are machine
+  text with hallucinations).
+- ZeroGPT scores **2 of 3 human anchors correctly** (MJ=0, SD=0) where Clever got
+  only 1 (MJ=14). But ZeroGPT false-positives the AA anchor (100%).
+- Clever scores 10 of 12 continuations "human"; ZeroGPT scores 9 of 12 "AI".
+
+This **strengthens** the conclusion rather than changing it: no detector is a
+reliable measure. Two leading detectors give opposite verdicts on ~half the
+texts, including a real human column (SD) that Clever scores 84% AI and ZeroGPT
+scores 0% human. A "humanization" score is detector-specific noise, not a
+property of the text. The only reliable signal is *fidelity* — which is where
+the 11/12 hallucination rate matters far more than any detector number.

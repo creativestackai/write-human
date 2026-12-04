@@ -4,3 +4,4 @@ anchor_*.txt
 cont_*.json
 clever_inputs/
 results_raw.json
+zerogpt_raw.json
