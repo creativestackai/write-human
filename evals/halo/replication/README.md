@@ -111,3 +111,9 @@ texts, including a real human column (SD) that Clever scores 84% AI and ZeroGPT
 scores 0% human. A "humanization" score is detector-specific noise, not a
 property of the text. The only reliable signal is *fidelity* — which is where
 the 11/12 hallucination rate matters far more than any detector number.
+
+**GPTZero and Pangram were also attempted but require login** — GPTZero's "Scan"
+button fires no detection request anonymously (login wall), and Pangram gates
+results behind a "Login or sign up" modal after a Cloudflare Turnstile captcha.
+So no free-anonymous scores are available for either; this cross-check is
+Clever + ZeroGPT only.
