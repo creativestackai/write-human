@@ -70,7 +70,9 @@ above risks near-verbatim reuse, going below means you wrote too much yourself.
 
 ## Honest limits
 
-HALO's reported gains are against Pangram 4 (AI score 0.774 → 0.245 at p=0.90),
-not against every detector. This repo's own Clever runs show base-model text can
-still score ~97% there. Do not promise a detector score; benchmark before
-claiming, and prefer human review of spliced seams.
+HALO's reported gains are against Pangram 4 (AI score 0.774 → 0.245 at p=0.90).
+This repo's Clever runs now reproduce the core mechanism: base-model
+*continuation* of human text scores 8-16% AI (human), while *paraphrase* of an
+AI draft scores ~97%. The lever is continuation, not rewrite. Still single runs,
+and the continuations hallucinate — run claim_gate and prefer human review of
+spliced seams.

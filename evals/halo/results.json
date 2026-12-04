@@ -1,0 +1,26 @@
+{
+  "detector": "Clever AI Detector",
+  "url": "https://cleverhumanizer.ai/ai-detector",
+  "collected_at": "2026-12-04",
+  "collected_via": "browser (free web UI, async job API)",
+  "caveat": "Single runs, one anchor, one topic, one model. NOT a controlled benchmark. Scores vary run to run (the human control scored 3% on 2026-11-25 and 14% on 2026-12-04 as different texts).",
+  "setup": {
+    "model": "qwen3-8b-base (Qwen3-8B-Base Q4_K_M, served by Ollama)",
+    "anchor": "Two verbatim paragraphs by Manu Joseph (Mint, published columnist) about Anne Tyler's Digging to America",
+    "pipeline": "router.py (route) -> base_sampler.py (raw continuation, N=4, T=1.05) -> splice.py (anchor + c1.2, p=1.0) -> claim_gate.py (extract + check) -> evaluate.py",
+    "sampling": "continuation mode: the base model was fed the human anchor as a raw prefix and asked to continue (no instruction prompt)"
+  },
+  "runs": [
+    {"id": "anchor_control", "kind": "human control", "ai_score": 14, "human_pct": 86, "verdict": "human", "word_count": 137},
+    {"id": "cont_c11", "kind": "base continuation (rambly)", "ai_score": 16, "human_pct": 84, "verdict": "human", "word_count": 154},
+    {"id": "cont_c12", "kind": "base continuation (coherent)", "ai_score": 8, "human_pct": 92, "verdict": "human", "word_count": 140},
+    {"id": "splice", "kind": "anchor + c1.2 (HALO splice)", "ai_score": 11, "human_pct": 89, "verdict": "human", "word_count": 276}
+  ],
+  "contrast": {
+    "instruction_tuned_rewrites (all voices)": "97-99% AI (evals/voices/results.json)",
+    "base_model_paraphrase_of_ai_draft (HIP)": "97% AI (evals/hip/results.json)",
+    "base_model_continuation_of_human_text": "8-16% AI (this run)"
+  },
+  "finding": "Base-model CONTINUATION of human text reads as human to Clever (8-16% AI), matching the human control (14%). This is the first reproducible Clever success in the repo, and it reproduces the HALO paper's 'base models look human' claim. The distinction that matters is continuation vs paraphrase: the same model CONTINUING a human opening scores human, but PARAPHRASING an AI draft scores 97% (the earlier HIP test).",
+  "fidelity_warning": "The same continuations hallucinate freely — invented book titles ('The Long Weekend: Autumn in Paris by James Miller (2023)'), a wrong novel title ('Digging for America'), and absurd claims ('there was no such place as Tehran for centuries'). The detector win and the fidelity failure are two sides of the same coin: unconstrained base-model output is undetectable precisely because it is not anchored to facts. claim_gate + human review + anchored splicing are what make this usable."
+}

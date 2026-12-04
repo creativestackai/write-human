@@ -4,6 +4,15 @@ All notable changes to this skill are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the skill uses
 [semantic versioning](https://semver.org/).
 
+## [3.1.0] - 2026-12-04
+
+### Added
+- `evals/halo/` — first end-to-end HALO benchmark vs Clever. Base-model
+  *continuation* of human text scored 8-16% AI (human), matching the human
+  control (14%), versus 97% for *paraphrase* (HIP) and 97-99% for
+  instruction-tuned rewrites. Documents the continuation-vs-paraphrase
+  distinction and the fidelity warning (continuations hallucinate).
+
 ## [3.0.0] - 2026-11-25
 
 ### Added

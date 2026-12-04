@@ -1,0 +1,8 @@
+# Raw benchmark inputs — excluded from git to avoid storing verbatim published
+# author prose (the human anchor) or large raw base-model dumps. The durable
+# evidence (scores, method, finding) lives in results.json + README.md.
+anchor.txt
+base.json
+splice_c12.txt
+splice_c12_trimmed.txt
+clever_inputs/
