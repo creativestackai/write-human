@@ -1,6 +1,7 @@
 {
   "detector": "Clever AI Detector",
   "url": "https://cleverhumanizer.ai/ai-detector",
+  "superseded_by": "evals/halo/replication/results.json — the controlled replication (3 anchors x 2 models) showed the '8-16% human' claim was confounded by detector style bias (2 of 3 real human anchors scored AI: 69%, 84%). See replication/README.md.",
   "collected_at": "2026-12-04",
   "collected_via": "browser (free web UI, async job API)",
   "caveat": "Single runs, one anchor, one topic, one model. NOT a controlled benchmark. Scores vary run to run (the human control scored 3% on 2026-11-25 and 14% on 2026-12-04 as different texts).",

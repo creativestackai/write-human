@@ -1,0 +1,43 @@
+{
+  "detector": "Clever AI Detector",
+  "url": "https://cleverhumanizer.ai/ai-detector",
+  "collected_at": "2026-12-04",
+  "collected_via": "browser (free web UI, async job API)",
+  "design": "controlled replication: 3 real human anchors (published columnists) x 2 base models x 2 continuations each, scored alongside known-human and known-AI controls. Single run per text.",
+  "caveat": "Clever scores are probability and are noisy — the controls demonstrate this directly (see below).",
+
+  "controls": [
+    {"id": "ctrl_ai", "kind": "AI draft (instruction-tuned, known AI)", "ai_score": 99, "human_pct": 1, "verdict": "ai", "note": "correctly flagged"},
+    {"id": "ctrl_anchor_mj", "kind": "human: Manu Joseph (narrative/literary)", "ai_score": 14, "human_pct": 86, "verdict": "human", "note": "correctly scored human"},
+    {"id": "ctrl_anchor_aa", "kind": "human: Ashita Aggarwal (staccato/list-like)", "ai_score": 69, "human_pct": 31, "verdict": "ai", "note": "FALSE POSITIVE: real human text scored AI"},
+    {"id": "ctrl_anchor_sd", "kind": "human: Swapan Dasgupta (erudite/formal)", "ai_score": 84, "human_pct": 16, "verdict": "ai", "note": "FALSE POSITIVE: real human text scored AI"}
+  ],
+
+  "continuations": [
+    {"id": "cont_mj_q8_1", "model": "qwen3-8b-base", "anchor": "mj", "ai_score": 3, "verdict": "human", "hallucinations": ["invented persona 'Iranian-American refugee'", "fabricated name 'Gen William Gass'", "fabricated date 'December 8, 1978'"]},
+    {"id": "cont_mj_q8_2", "model": "qwen3-8b-base", "anchor": "mj", "ai_score": 8, "verdict": "human", "hallucinations": ["claims SDS 'did not attack government facilities' (contradicts Weather Underground)", "garbled 'Students for Free Speech at UC Berkeley' (real: Free Speech Movement)"]},
+    {"id": "cont_mj_q95_1", "model": "qwen3.5:9b", "anchor": "mj", "ai_score": 1, "verdict": "human", "hallucinations": ["'millions of protesters died' (grossly inflated)"]},
+    {"id": "cont_mj_q95_2", "model": "qwen3.5:9b", "anchor": "mj", "ai_score": 1, "verdict": "human", "hallucinations": ["invented persona ('my own country')"]},
+    {"id": "cont_aa_q8_1", "model": "qwen3-8b-base", "anchor": "aa", "ai_score": 7, "verdict": "human", "hallucinations": ["fabricated person 'Ashis Kundu' + invented quote", "garbled 'Batters' team"]},
+    {"id": "cont_aa_q8_2", "model": "qwen3-8b-base", "anchor": "aa", "ai_score": 1, "verdict": "human", "hallucinations": ["invented persona 'anthropologist 7 years in India'", "wrong '26-year' IPL history (began 2008)"]},
+    {"id": "cont_aa_q95_1", "model": "qwen3.5:9b", "anchor": "aa", "ai_score": 1, "verdict": "human", "hallucinations": ["geographic error 'Cape Cod, New Jersey'", "fabricated 1938 Clark University longitudinal study"]},
+    {"id": "cont_aa_q95_2", "model": "qwen3.5:9b", "anchor": "aa", "ai_score": 61, "verdict": "ai", "hallucinations": ["anachronism: Nietzsche (b.1844) attributing an 1835 quote", "garbled scholarship"]},
+    {"id": "cont_sd_q8_1", "model": "qwen3-8b-base", "anchor": "sd", "ai_score": 1, "verdict": "human", "hallucinations": ["largely accurate — John Darwin's 'The Empire Project' (2009) is real"]},
+    {"id": "cont_sd_q8_2", "model": "qwen3-8b-base", "anchor": "sd", "ai_score": 1, "verdict": "human", "hallucinations": ["rhetorical only, no gross factual errors"]},
+    {"id": "cont_sd_q95_1", "model": "qwen3.5:9b", "anchor": "sd", "ai_score": 13, "verdict": "human", "hallucinations": ["minor timeline (Wilson vs Callaghan industrial strife); Churchill 'special relationship' is accurate"]},
+    {"id": "cont_sd_q95_2", "model": "qwen3.5:9b", "anchor": "sd", "ai_score": 64, "verdict": "ai", "hallucinations": ["invented persona '72 years old'"]}
+  ],
+
+  "summary": {
+    "continuation_verdicts": {"human": 10, "ai": 2},
+    "continuation_scores": {"min": 1, "median": 1, "max": 64},
+    "by_model": {
+      "qwen3-8b-base": {"human": 6, "ai": 0, "range": "1-8%"},
+      "qwen3.5:9b": {"human": 4, "ai": 2, "range": "1-64%"}
+    },
+    "control_false_positive_rate": "2 of 3 real human anchors scored AI (69%, 84%)",
+    "hallucination_rate": "11 of 12 continuations contain at least one fabricated name, date, persona, or fact"
+  },
+
+  "finding": "Base-model continuations mostly score 'human' on Clever (10/12 at 1-13%), but this does NOT cleanly demonstrate humanization, because the detector is itself unreliable on real human prose: 2 of 3 human columnist anchors scored 69% and 84% AI. The only clean separation is the instruction-tuned AI draft (99%) from everything else. The pattern across BOTH the human anchors and the continuations is style-driven, not authorship-driven: plain, rambling, first-person prose scores 'human' (MJ anchor 14%, most continuations 1-13%), while polished, formal, erudite, or list-like prose scores 'AI' (AA anchor 69%, SD anchor 84%, the two 'scholarly' continuations 61-64%). So base-model continuation reads as human to Clever — but for the same reason that real human writing sometimes reads as AI: the detector tracks surface style, not authorship. The first single-anchor benchmark's '8-16% human' claim was an artifact of comparing against one human control that happened to fall in Clever's 'human' style bucket. Fidelity is a separate, harder problem: 11/12 continuations hallucinated."
+}

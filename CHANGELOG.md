@@ -4,6 +4,15 @@ All notable changes to this skill are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the skill uses
 [semantic versioning](https://semver.org/).
 
+## [3.1.1] - 2026-12-04
+
+### Changed
+- Corrected the detector claim following the controlled replication
+  (`evals/halo/replication/`): base-model continuation scores low on Clever
+  (mostly 1-13%), but the detector is style-biased — 2 of 3 real human anchors
+  scored 69-84% AI — so the earlier "8-16% human" headline was an artifact.
+  Documented the 11/12 hallucination rate in the continuations.
+
 ## [3.1.0] - 2026-12-04
 
 ### Added

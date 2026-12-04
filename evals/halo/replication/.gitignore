@@ -1,0 +1,6 @@
+# Raw replication inputs — excluded from git (verbatim published author text
+# and raw base-model dumps). Durable evidence lives in results.json + README.md.
+anchor_*.txt
+cont_*.json
+clever_inputs/
+results_raw.json

@@ -71,8 +71,8 @@ above risks near-verbatim reuse, going below means you wrote too much yourself.
 ## Honest limits
 
 HALO's reported gains are against Pangram 4 (AI score 0.774 → 0.245 at p=0.90).
-This repo's Clever runs now reproduce the core mechanism: base-model
-*continuation* of human text scores 8-16% AI (human), while *paraphrase* of an
-AI draft scores ~97%. The lever is continuation, not rewrite. Still single runs,
-and the continuations hallucinate — run claim_gate and prefer human review of
-spliced seams.
+This repo's Clever replication (`evals/halo/replication/`) shows base-model
+*continuation* scores low (mostly 1-13%), but so does plain human prose — while
+2 of 3 polished human anchors scored 69-84% AI. The detector scores style, not
+authorship. Continuations also hallucinate heavily (11/12). Run claim_gate,
+prefer human review of spliced seams, and do not promise detector evasion.

@@ -1,5 +1,11 @@
 # HALO end-to-end benchmark vs Clever AI Detector (2026-12-04)
 
+> ⚠️ **Superseded.** The controlled replication in `replication/README.md`
+> (3 anchors × 2 models) showed the "8-16% human" headline below was an
+> artifact: 2 of 3 real human anchors scored 69% and 84% AI, so the detector's
+> human baseline is style-biased, not authorship-based. Read `replication/`
+> for the corrected conclusion.
+
 The first full run of the tool-backed HALO pipeline (router → base_sampler →
 splice → claim_gate → evaluate), scored on Clever alongside a human control.
 

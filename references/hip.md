@@ -54,13 +54,14 @@ Base models need higher temperature than instruct models to sound natural.
 - **Faithfulness.** A base model is a paraphraser, not a faithful editor — it
   can drift a fact or drop a detail. Run the voice / self-audit pass from
   `SKILL.md` afterwards, and restore any lost specifics from the draft.
-- **Detector claim, mode-dependent.** A 2-pass Qwen3-8B-Base *paraphrase* of an
-  AI draft (HIP) scored 97% AI on Clever — statistically identical to
-  instruction-tuned rewrites (97-99%). But *continuation* — feeding the base
-  model a human-written opening and letting it continue — scored 8-16% AI,
-  matching a human control (14%). See `evals/hip/` (paraphrase) and
-  `evals/halo/` (continuation). The lever is continuation-of-human-text, not
-  paraphrase. Do not sell this as a detector-beater.
+- **Detector claim, mode-dependent and confounded.** A 2-pass Qwen3-8B-Base
+  *paraphrase* of an AI draft (HIP) scored 97% AI on Clever. *Continuation* of
+  human text scored lower (mostly 1-13%), but the controlled replication
+  (`evals/halo/replication/`) showed this is confounded by the detector's own
+  style bias: 2 of 3 real human anchors scored 69% and 84% AI. Base-model
+  continuation lands in Clever's "human" style bucket — as does plain,
+  unpolished human prose — not because the detector is fooled, but because it
+  scores style, not authorship. Do not sell this as a detector-beater.
 - **Quality varies.** Base-model paraphrases can be uneven; chunk size, passes,
   and temperature are the tuning knobs.
 
