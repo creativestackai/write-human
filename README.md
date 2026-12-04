@@ -4,67 +4,78 @@
 [![SKILL.md](https://img.shields.io/badge/format-SKILL.md-blue)](https://agentskills.io)
 [![Version](https://img.shields.io/badge/version-3.1.2-blue.svg)](CHANGELOG.md)
 
-A Claude skill that rewrites a draft so it reads like a person wrote it, not a model. It strips the statistical and stylistic tells that AI detectors flag, puts the rhythm and voice back, and makes the writing better in the process.
+A skill that rewrites a draft so it reads like a person wrote it, not a model — in two tiers: a prompt-only **voice pass**, and a tool-backed **HALO pipeline** that regenerates prose through a locally-run base model, splices it with the author's own text, and gates it for factual fidelity.
 
 Most "humanizers" hand you a list of banned words and call it done. That barely works. Swap "delve" for "explore" and you still have flat, evenly paced, opinion-free text, which still flags as AI and now reads worse too. This skill is built on a different premise.
 
 ## The idea
 
-AI detectors do not really measure "a machine wrote this." Research on base versus instruction-tuned models found detectors flag the *polish*: the politeness, the balance, the even rhythm, the hedging, the tidy parallel structure that models pick up from being trained to be helpful assistants. They score two things above all:
+AI detectors do not really measure "a machine wrote this." The 2025-26 generation (Pangram 4, GigaCheck, RepreGuard, GECScore, agentic detectors) reads the fingerprints of *post-training* — the polish, the balance, the even rhythm, the hedging that models pick up from being tuned to be helpful assistants — plus local stylistic regularity. Not a word list.
 
-- **Perplexity**, how predictable each word is. Models take the safe path every time.
-- **Burstiness**, how much sentence length varies. Models cluster around an average; humans swing wildly.
+So the fix has two layers:
 
-So the fix is not deleting forbidden words. It is rewriting so the text reads like a specific person continuing a thought: uneven rhythm, the author's own opinions, the concrete detail the draft already holds. That is also what makes writing engaging. Human-sounding and good are the same target.
+- **Tier 1 — voice.** Rewrite so the text reads like a specific person continuing a thought: uneven rhythm, the author's own opinions, the concrete detail the draft already holds. Human-sounding and good are the same target.
+- **Tier 2 — HALO.** Regenerate prose through a locally-run *base* model (no instruction-tuning artifacts), splice it with the author's own text at a high copy rate, and lock the facts. For when you control how the text gets made and need to go further than a style edit.
 
-One rule sits above all of it: **the rewrite says only what the draft said.** No invented numbers, names, anecdotes, or narrator. Where a real detail would help, the skill asks you for it.
+One rule sits above both: **the rewrite says only what the draft said.** No invented numbers, names, anecdotes, or narrator. Where a real detail would help, the skill asks you for it.
 
 ## What's inside
 
 ```
 write-human/
-├── SKILL.md                          the workflow and the core idea
+├── SKILL.md                          the workflow, routing, and the core idea
 ├── references/
-│   ├── why-detectors-flag-text.md    how detection works, including the 2025-26 detectors
-│   ├── ai-tells.md                   the full pattern catalog with before/after fixes
+│   ├── why-detectors-flag-text.md    how detection works, incl. 2025-26 detectors
+│   ├── ai-tells.md                   the pattern catalog with before/after fixes
 │   ├── craft-levers.md               how to make the rewrite genuinely engaging
-│   └── voices.md                     reusable voice profiles
-├── examples/
-│   └── before-after.md               five worked rewrites, each with its audit
+│   ├── voices.md                     voice profiles (insider columnist, MJ, SD, AA)
+│   ├── voice-rules.md                Tier 1 voice/rhythm rules
+│   ├── lrm-patterns.md               reasoning-model anti-patterns
+│   ├── halo-prompting.md             Tier 2 orchestrator + pointer-manifest format
+│   └── hip.md                        HIP base-model regeneration pass
+├── tools/                            Tier 2 (HALO) backend — stdlib Python only
+│   ├── router.py                     route + backend check
+│   ├── base_sampler.py               raw base-model continuation sampler (N candidates)
+│   ├── splice.py                     pointer-tag splicer + copy-rate p
+│   ├── claim_gate.py                 lock facts before, verify fidelity after
+│   ├── lrm_strip.py                  reasoning-model artifact stripper
+│   ├── context_blend.py              mixed-authorship context extractor
+│   └── evaluate.py                   fidelity + copy-rate + fluency harness
+├── configs/
+│   ├── halo_default.yaml             sampler/copy-rate defaults
+│   └── hip_narrative.yaml            HIP routing config
 ├── scripts/
 │   ├── check.py                      counts what can be counted: added facts, rhythm, voice match
+│   ├── hip.py                        HIP base-model pass (narrative-only)
 │   └── zerogpt_benchmark.py          runs drafts/rewrites through ZeroGPT's detector
-├── evals/
-│   ├── zerogpt/                      ZeroGPT benchmark (corpus, results, notes)
-│   └── clever/                       Clever AI Detector benchmark (corpus, results, notes)
-└── tests/
-    └── test_check.py                 unit tests for the checker
+├── evals/                            reproducible evidence, not marketing
+│   ├── clever/ · zerogpt/            detector benchmarks
+│   ├── voices/ · hip/ · halo/        voice, HIP, and HALO benchmark results
+│   └── comparison/                   blind fidelity comparison (Parts 1-6)
+└── tests/                            42 unit tests
 ```
 
-The skill first routes the draft, because a falsely flagged human essay, a buzzword-heavy assistant draft, and a proof-shaped reasoning-model draft need different handling. Then it diagnoses the tells, rewrites in three layers (lexicon, structure, rhythm), re-voices it to match the author, runs an adversarial self-audit ("what still reads as AI?", "what did I add or drop?", "did any claim get stronger or weaker?"), and reads it aloud.
+The skill routes the draft first (factual / narrative / reasoning-model / mixed-authorship), then runs either the Tier 1 voice pass or the Tier 2 HALO pipeline, and always ends with the claim gate and an adversarial self-audit ("what still reads as AI?", "what did I add or drop?", "did any claim get stronger or weaker?"). See `CHANGELOG.md` for the full version history.
 
-## What's new in 2.1
+## Detector honesty
 
-- **The base-model lever.** The research this skill is built on says detectors flag instruction-tuning, not "machine-ness." 2.1 turns that into a recipe: HIP (Humanization by Iterative Paraphrasing) — regenerate through a non-instruction-tuned base model in short chunks, then the voice pass on top — for when you control how the text gets made.
-- **Variants, not a first draft.** Never accept the first rewrite. Generate structurally different versions, pick against the sample, then audit.
-- **Real-detector benchmarks.** `scripts/zerogpt_benchmark.py` + `evals/zerogpt/` (ZeroGPT) and `evals/clever/` (Clever AI Detector) run drafts and rewrites through actual detectors. Both are browser-collected (neither offers a free API); Clever returns a probability score plus sentence-level signals and is the more informative instrument. First results are in each folder's `results.json`.
+We benchmark against real detectors, and the result is not a promise. `evals/halo/replication/` scores the same 16 texts through two detectors and finds:
 
-## What's new in 2.0
+- **Detectors contradict each other.** Clever and ZeroGPT disagree on half the texts — including a real published columnist's paragraph that Clever scores 84% AI and ZeroGPT scores 0% human.
+- **The base-model lever is real but narrow.** Regenerating through a base model lowers Clever's score, but ZeroGPT still flags most of it as AI — and **11 of 12 regenerated passages hallucinated** (fabricated names, dates, personas).
+- **The only reliable signal is fidelity.** Did every fact survive? That is what `claim_gate.py` checks, and it is the one thing that is not detector-specific noise.
 
-- **Fidelity is rule zero.** A controlled comparison ([evals/comparison/REPORT.md](evals/comparison/REPORT.md)) found 1.0 added about four unsupported details per rewrite. The fix cut that to about 0.3.
-- **Routing.** Five draft types, each with its own treatment and its own reference to load.
-- **Reasoning-model tells.** Proof-shaped paragraphs, deliberation markers, forced symmetry: tells that live in the argument's staging, not its words. The fix takes off the staging and keeps the draft's order, hedges, and conditions.
-- **Voice matching.** Echo the author's writing sample, or the page the passage sits on.
-- **"Do not sand it flat."** The author's fragments and habits stay. Errors are never planted.
-- **A checker you can run yourself.** `scripts/check.py` compares a rewrite against the draft, a writing sample, and the page around it:
+There is no "commonly detected as human" category worth targeting. Write plainly and specifically — that helps everywhere — and treat every detector number as noise.
 
-```bash
-python3 scripts/check.py rewrite.txt --source draft.txt --sample sample.txt --context surrounding.txt
-```
+## What it does not do
 
-Every flag is optional. It lists numbers, names, quotes, or a narrator that appear only in the rewrite, hedge words ("may", "suggests", "provided") that went missing or appeared, sentence-length variation, surface tells, and where the rewrite sits apart from the sample or the surrounding paragraphs. Each line is a place to look, not a verdict. Standard-library Python. It is not an AI detector.
+Read this part. It matters.
 
-Tested, with a mixed result: in a blind comparison on a fresh holdout (Part 5 of the report), 2.0 matched 1.1 on fidelity and was not shown to sound more human. Leading with the conclusion on reasoning-model drafts made two rewrites claim more than their drafts did, so that rule was rewritten to keep the draft's order and hedges. A second comparison (Part 6) shows the strengthened claims gone and fidelity ahead of 1.1; sounding more human than 1.1 is still not shown. See the changelog.
+This skill changes style: words, structure, rhythm, voice. It does **not** remove a cryptographic watermark like Google's SynthID, which is baked into generation itself and cannot be reliably edited out without wrecking the text. No tool can honestly promise a "0% AI" score — detectors are probabilistic, every one scores the same text differently, and our own cross-detector benchmark confirms they disagree on half of all texts.
+
+It also will not plant grammar mistakes to look human, try to scramble a watermark, disguise where generated text was pasted into someone else's writing, or blur facts so they are harder to check.
+
+The reason to use this is that AI detection is badly biased and gets real people in trouble. One Stanford study had seven detectors falsely flag 61% of TOEFL essays that humans actually wrote, because non-native English and tightly structured technical writing both look "too clean" to a scanner. Helping a real writer sound like themselves, so they are not falsely accused and so their work actually lands, is the point. Dressing up unread model output to pass it off where that is forbidden is not, and the skill will steer you away from that framing.
 
 ## Install
 
@@ -82,6 +93,8 @@ The skill triggers on its own when you ask to humanize, de-slop, or fix the AI v
 
 **Other agents:** the skill is a plain `SKILL.md` plus reference files, so it works with any tool that reads the [agentskills.io](https://agentskills.io) format (Cursor, Copilot CLI, OpenHands, and others). Drop the folder into that tool's skills directory.
 
+**Tier 2 (optional):** the HALO tools are standard-library Python but need a locally-served base model. Pull one into [Ollama](https://ollama.com) (e.g. `qwen3-8b-base`) and set it in `configs/halo_default.yaml`. Tier 1 needs no model.
+
 ## How to use it
 
 Give it a draft and ask:
@@ -93,16 +106,6 @@ Give it a draft and ask:
 > My essay keeps getting falsely flagged by a detector. Fix the voice without changing my argument.
 
 You will get back a short diagnosis, a rewrite, an honest self-audit of what still reads synthetic, and a final version. Ask for "just the clean text" if you do not want the working.
-
-## What it does not do
-
-Read this part. It matters.
-
-This skill changes style: words, structure, rhythm, voice. It does **not** remove a cryptographic watermark like Google's SynthID, which is baked into generation itself and cannot be reliably edited out without wrecking the text. No tool can honestly promise a "0% AI" score, because detectors are probabilistic and every one scores the same text differently. The newest detectors read a model's internal representation of the text or search the web for its sources, and are built to survive paraphrasing, so the promise is emptier now than it was.
-
-It also will not plant grammar mistakes to look human, try to scramble a watermark, disguise where generated text was pasted into someone else's writing, or blur facts so they are harder to check.
-
-The reason to use this is that AI detection is badly biased and gets real people in trouble. One Stanford study had seven detectors falsely flag 61% of TOEFL essays that humans actually wrote, because non-native English and tightly structured technical writing both look "too clean" to a scanner. Helping a real writer sound like themselves, so they are not falsely accused and so their work actually lands, is the point. Dressing up unread model output to pass it off where that is forbidden is not, and the skill will steer you away from that framing.
 
 ## How this differs from a banned-word linter
 
@@ -123,7 +126,7 @@ trigger tuning and new patterns get proposed.
 
 ## Credits
 
-Built from five sources: a 2026 survey of third-generation detectors (RepreGuard, Exons-Detect, GigaCheck, GECScore, Pangram 4, agentic detection) read for what a style edit can and cannot honestly do, a deep research survey of the AI-detection and humanization literature (perplexity, burstiness, the base-model finding, watermarking, the false-positive studies), the pattern catalog in [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) maintained by WikiProject AI Cleanup, a set of classic copywriting craft principles for the engagement layer, and the fidelity-first editing approach of [blader/humanizer](https://github.com/blader/humanizer) (MIT): keep every supported claim and invent nothing. See [NOTICE](NOTICE) and the comparison in [evals/comparison/REPORT.md](evals/comparison/REPORT.md).
+Built from six sources: a 2026 survey of third-generation detectors (RepreGuard, Exons-Detect, GigaCheck, GECScore, Pangram 4, agentic detection) read for what a style edit can and cannot honestly do, a deep research survey of the AI-detection and humanization literature (perplexity, burstiness, the base-model finding, watermarking, the false-positive studies), the base-model evasion research behind the HALO architecture (*Base Models Look Human To AI Detectors*; *Agents Can Use Base Models to Evade AI Detection*), the pattern catalog in [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) maintained by WikiProject AI Cleanup, a set of classic copywriting craft principles for the engagement layer, and the fidelity-first editing approach of [blader/humanizer](https://github.com/blader/humanizer) (MIT): keep every supported claim and invent nothing. See [NOTICE](NOTICE) and the comparison in [evals/comparison/REPORT.md](evals/comparison/REPORT.md).
 
 ## License
 
