@@ -1,5 +1,12 @@
 # ZeroGPT benchmark
 
+> ⚠️ **Partially superseded (2026-12-04).** The "flat 100% overzealous" read
+> below was on instruction-tuned voice variants (all genuinely AI, so 100% was
+> correct). The controlled replication in `../halo/replication/` shows ZeroGPT
+> is differentiated (0-100%): it correctly flagged the AI draft and 9/12 base
+> continuations as AI, and 2/3 real human anchors as human — but it disagrees
+> with Clever on ~half of all texts. See `../halo/replication/README.md`.
+
 Real-detector evidence for `write-human`: runs drafts and rewrites through
 ZeroGPT (zerogpt.com) and reports the AI percentage each gets. The skill's
 own comparison rounds used LLM judges and explicitly never ran a real
