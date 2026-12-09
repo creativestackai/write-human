@@ -2,7 +2,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![SKILL.md](https://img.shields.io/badge/format-SKILL.md-blue)](https://agentskills.io)
-[![Version](https://img.shields.io/badge/version-3.1.2-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.2.0-blue.svg)](CHANGELOG.md)
 
 A skill that rewrites a draft so it reads like a person wrote it, not a model — in two tiers: a prompt-only **voice pass**, and a tool-backed **HALO pipeline** that regenerates prose through a locally-run base model, splices it with the author's own text, and gates it for factual fidelity.
 
@@ -65,7 +65,12 @@ We benchmark against real detectors, and the result is not a promise. `evals/hal
 - **The base-model lever is real but narrow.** Regenerating through a base model lowers Clever's score, but ZeroGPT still flags most of it as AI — and **11 of 12 regenerated passages hallucinated** (fabricated names, dates, personas).
 - **The only reliable signal is fidelity.** Did every fact survive? That is what `claim_gate.py` checks, and it is the one thing that is not detector-specific noise.
 
-There is no "commonly detected as human" category worth targeting. Write plainly and specifically — that helps everywhere — and treat every detector number as noise.
+There is no "commonly detected as human" category worth targeting. The win
+condition is instead: **(1) fidelity is 100%** — every fact survived, enforced
+by `claim_gate.py` — and **(2) no detector confidently flags it** — the text
+sits in the ambiguous zone where detectors disagree or score below their flag
+threshold. Write plainly and specifically — that helps everywhere — and treat
+every single-detector number as noise.
 
 ## What it does not do
 

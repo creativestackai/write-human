@@ -4,6 +4,14 @@ All notable changes to this skill are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the skill uses
 [semantic versioning](https://semver.org/).
 
+## [3.2.0] - 2026-12-04
+
+### Changed
+- Pivoted the win condition from "pass as human" to "no detector confidently
+  flags it, and fidelity is 100%". Added a "Definition of done" to SKILL.md and
+  the README: a rewrite succeeds only when every fact survives (claim_gate) AND
+  no detector returns a confident AI verdict (the ambiguous zone).
+
 ## [3.1.2] - 2026-12-04
 
 ### Added

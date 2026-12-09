@@ -76,3 +76,5 @@ This repo's Clever replication (`evals/halo/replication/`) shows base-model
 2 of 3 polished human anchors scored 69-84% AI. The detector scores style, not
 authorship. Continuations also hallucinate heavily (11/12). Run claim_gate,
 prefer human review of spliced seams, and do not promise detector evasion.
+**Win condition: fidelity 100% (claim_gate passes) AND no detector confidently
+flags it — the ambiguous zone, not a 0% score.**
