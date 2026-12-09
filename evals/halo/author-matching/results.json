@@ -1,0 +1,13 @@
+{
+  "detector": "Clever AI Detector + ZeroGPT",
+  "collected_at": "2026-12-04",
+  "collected_via": "browser (free web UI)",
+  "hypothesis": "Matching the author's OWN writing sample (Reddit's #1 humanization technique) produces lower detector scores than a generic rewrite.",
+  "author_sample": "Swapan Dasgupta's published paragraph (erudite essayist, first-person historical arc) — used as a proxy for 'the user's own writing'.",
+  "texts": {
+    "draft": {"clever_ai": 99, "zerogpt_ai": 100, "note": "raw AI draft"},
+    "generic": {"clever_ai": 99, "zerogpt_ai": 100, "note": "Tier 1 voice rewrite, no author reference"},
+    "author_matched": {"clever_ai": 99, "zerogpt_ai": 100, "note": "rewrite matching the author's actual style"}
+  },
+  "finding": "Author-sample voice matching does NOT beat either detector. The raw draft, the generic rewrite, and the author-matched rewrite all score 99% (Clever) / 100% (ZeroGPT) — statistically identical. The instruction-tuned generator's fingerprints survive voice transfer: the detector reads WHO generated the text, not WHOSE voice it imitates. This is the same result as the earlier 5-voice catalog (all 97-99%). The only author-sample approach that lowers a detector score is base-model CONTINUATION of the author's actual text (see ../replication: 1-13% on Clever), but that hallucinated in 11/12 cases. Author matching's real value is authenticity and fidelity (matching the author's genuine voice), not detector evasion."
+}
