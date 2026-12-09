@@ -115,5 +115,7 @@ the 11/12 hallucination rate matters far more than any detector number.
 **GPTZero and Pangram were also attempted but require login** — GPTZero's "Scan"
 button fires no detection request anonymously (login wall), and Pangram gates
 results behind a "Login or sign up" modal after a Cloudflare Turnstile captcha.
-So no free-anonymous scores are available for either; this cross-check is
-Clever + ZeroGPT only.
+Writer.com is now demo-gated (work email), Sapling's free checker ignores
+automated fill (returns its default sample's score every time), and Quillbot's
+detector page didn't render. Clever and ZeroGPT are the only two free-anonymous,
+automatable detectors found, so this cross-check is Clever + ZeroGPT only.
