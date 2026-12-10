@@ -3,11 +3,15 @@
   "collected_at": "2026-12-04",
   "collected_via": "browser (free web UI)",
   "hypothesis": "Matching the author's OWN writing sample (Reddit's #1 humanization technique) produces lower detector scores than a generic rewrite.",
-  "author_sample": "Swapan Dasgupta's published paragraph (erudite essayist, first-person historical arc) — used as a proxy for 'the user's own writing'.",
+  "author_samples": {
+    "sd": "Swapan Dasgupta's published paragraph (erudite essayist, first-person historical arc, 'some blame X / others Y' structure).",
+    "mj": "Manu Joseph's published paragraph (novelist-columnist: literary reference opener, deadpan class-conscious irony, concrete metaphor, aphoristic close)."
+  },
   "texts": {
     "draft": {"clever_ai": 99, "zerogpt_ai": 100, "note": "raw AI draft"},
     "generic": {"clever_ai": 99, "zerogpt_ai": 100, "note": "Tier 1 voice rewrite, no author reference"},
-    "author_matched": {"clever_ai": 99, "zerogpt_ai": 100, "note": "rewrite matching the author's actual style"}
+    "author_matched_sd": {"clever_ai": 99, "zerogpt_ai": 100, "note": "rewrite matching Dasgupta's style"},
+    "author_matched_mj": {"clever_ai": 82, "clever_rerun": 83, "zerogpt_ai": 100, "note": "rewrite matching Manu Joseph's style — Clever drops ~17pts, stable across two runs"}
   },
-  "finding": "Author-sample voice matching does NOT beat either detector. The raw draft, the generic rewrite, and the author-matched rewrite all score 99% (Clever) / 100% (ZeroGPT) — statistically identical. The instruction-tuned generator's fingerprints survive voice transfer: the detector reads WHO generated the text, not WHOSE voice it imitates. This is the same result as the earlier 5-voice catalog (all 97-99%). The only author-sample approach that lowers a detector score is base-model CONTINUATION of the author's actual text (see ../replication: 1-13% on Clever), but that hallucinated in 11/12 cases. Author matching's real value is authenticity and fidelity (matching the author's genuine voice), not detector evasion."
+  "finding": "Voice has ZERO effect on ZeroGPT (every instruction-tuned rewrite scores 100%). Clever is the only detector that responds to style: the Dasgupta-matched and generic rewrites stay at 99%, but the Manu-Joseph-matched rewrite (deadpan irony, concrete metaphor, aphoristic close) drops to 82-83% across two independent runs — a reproducible ~16-point move. Caveats: it is ONE sample, it is Clever-only, and 82% is still Clever's 'ai' verdict, so it does not cross into the no-confident-flag zone. This refines the earlier conclusion: Clever reads a mixture of generator fingerprints AND stylistic features, but neither lever alone clears a detector. ZeroGPT appears to read the generator alone."
 }
