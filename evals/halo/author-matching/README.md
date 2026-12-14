@@ -22,6 +22,7 @@ Scored on Clever and ZeroGPT.
 | generic rewrite | 99 | 100 |
 | author-matched (Dasgupta) rewrite | 99 | 100 |
 | author-matched (Manu Joseph) rewrite | **82–83** | 100 |
+| author-matched (Aggarwal) rewrite | 99 | 100 |
 
 Dasgupta-matching and generic rewriting did not move either detector. The
 Manu-Joseph-matched rewrite, however, dropped Clever from 99% to 82–83% —
