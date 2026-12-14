@@ -41,6 +41,14 @@ Caveats, because this is the first time any voice has moved a detector: it is
 it does not reach the no-confident-flag zone. This refines, but does not
 overturn, the earlier conclusion.
 
+**Generalization test (follow-up) — FAILED.** Four new MJ-voiced rewrites on
+different topics (remote work, AI/writing, urban loneliness, decline of reading)
+scored 96–99% on Clever and 100% on ZeroGPT (see `generalize/`) — statistically
+identical to generic and Dasgupta rewrites. The 82–83% on the British-decline
+text was a one-paragraph artifact, not a reproducible voice effect. Lesson:
+single-sample detector scores are unreliable; never claim a lever until it
+reproduces across multiple texts.
+
 The *only* author-sample approach that lowers a detector score is base-model
 **continuation** of the author's actual text (see `../replication/`: 1-13% on
 Clever) — but that hallucinated in 11 of 12 cases.

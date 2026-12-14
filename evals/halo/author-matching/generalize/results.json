@@ -1,0 +1,13 @@
+{
+  "test": "Generalization of the MJ-voice Clever effect",
+  "collected_at": "2026-12-04",
+  "collected_via": "browser (free web UI)",
+  "trigger": "A single MJ-voiced rewrite of a British-decline draft scored 82-83% on Clever (vs 99% for generic/Dasgupta). Tested whether this generalizes to other MJ-voiced texts.",
+  "texts": {
+    "mj_remote": {"clever_ai": 99, "zerogpt_ai": 100, "topic": "remote work / return to office"},
+    "mj_ai": {"clever_ai": 96, "zerogpt_ai": 100, "topic": "AI and writing"},
+    "mj_lonely": {"clever_ai": 99, "zerogpt_ai": 100, "topic": "urban loneliness"},
+    "mj_reading": {"clever_ai": 96, "zerogpt_ai": 100, "topic": "decline of reading"}
+  },
+  "finding": "FAILED to generalize. The 82-83% Clever score on the British-decline MJ rewrite did not reproduce: four new MJ-voiced rewrites on different topics scored 96-99% on Clever and 100% on ZeroGPT — statistically identical to generic and Dasgupta rewrites. The 82-83% was a text-specific artifact or a low outlier, NOT a generalizable 'MJ voice' effect. Lesson: single-sample detector scores are unreliable; never claim a style lever until it reproduces across multiple texts. The earlier conclusion stands: instruction-tuned rewriting does not beat either detector, regardless of voice."
+}
