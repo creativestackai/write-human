@@ -92,3 +92,9 @@ Every alternative that promised both halves from one automated pass has been
 tested and falsified (see `evals/halo/`). This workflow is the one that survives
 that evidence, and it is defensible in exactly the way a "detector-beater"
 claim is not: the human did write it.
+
+## Worked example
+
+`examples/hitl-run.md` is a complete end-to-end run on a realistic marketing
+draft — draft in, base, hand-off, human edit, and the fidelity + edit-trail
+report out.
