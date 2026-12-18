@@ -2,7 +2,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![SKILL.md](https://img.shields.io/badge/format-SKILL.md-blue)](https://agentskills.io)
-[![Version](https://img.shields.io/badge/version-3.2.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.3.0-blue.svg)](CHANGELOG.md)
 
 A skill that rewrites a draft so it reads like a person wrote it, not a model — in two tiers: a prompt-only **voice pass**, and a tool-backed **HALO pipeline** that regenerates prose through a locally-run base model, splices it with the author's own text, and gates it for factual fidelity.
 

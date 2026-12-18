@@ -4,6 +4,26 @@ All notable changes to this skill are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the skill uses
 [semantic versioning](https://semver.org/).
 
+## [3.3.0] - 2026-12-18
+
+### Added
+- `evals/halo/author-matching/` — author-sample voice-matching benchmark
+  (track 1): three author-matched rewrites (Dasgupta, Aggarwal, Manu Joseph)
+  and a four-text generalization test.
+- Free-anonymous detector landscape documented: Clever and ZeroGPT are the
+  only two free-anonymous, automatable detectors (GPTZero/Pangram login-walled,
+  Writer demo-gated, Sapling not automatable, Quillbot broken).
+
+### Changed
+- Recorded the detector R&D conclusion: no automated technique reliably clears
+  detectors. Instruction-tuned rewriting scores ~100% regardless of voice;
+  base-model continuation lowers Clever but hallucinates; real human text is
+  itself inconsistently scored. The win condition (fidelity 100% + no confident
+  flag) stands as the only honest target.
+- Corrected a false positive: a single MJ-voiced rewrite's 82% Clever score did
+  not generalize (four more MJ texts scored 96-99%). Lesson recorded:
+  single-sample detector scores are unreliable.
+
 ## [3.2.0] - 2026-12-04
 
 ### Changed
