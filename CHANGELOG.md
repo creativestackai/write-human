@@ -4,6 +4,22 @@ All notable changes to this skill are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the skill uses
 [semantic versioning](https://semver.org/).
 
+## [3.4.0] - 2026-12-18
+
+### Added
+- `tools/hitl.py` — human-in-the-loop workflow: `prepare` packages a hand-off
+  (locked-claim checklist + base + variants + edit guidance); `check` verifies
+  fidelity (claim_gate) and reports a word-level edit trail (what the human
+  changed, and whether any locked claim drifted).
+- `references/human-in-the-loop.md` — the workflow doc, mapping the win
+  condition's two halves onto the AI (fidelity) and the human (voice).
+- `tests/test_hitl.py` — 5 tests.
+
+### Fixed
+- `claim_gate.py`: the quote extractor treated straight apostrophes (as in
+  "Kingdom's") as quote delimiters, producing a false "quote" spanning two
+  contractions. Removed `'` from the delimiter set.
+
 ## [3.3.0] - 2026-12-18
 
 ### Added

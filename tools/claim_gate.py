@@ -35,7 +35,7 @@ NUMBER_RE = re.compile(
 )
 CITATION_BRACKET = re.compile(r"\[\d+(?:[,\-\s]\d+)*\]")
 CITATION_PAREN = re.compile(r"\([A-Z][A-Za-z\u00C0-\u017F' -]+,\s*\d{4}\)")
-QUOTE_RE = re.compile(r"[\u201C\u201D\"']([^\u201C\u201D\"']{6,})[\u201C\u201D\"']")
+QUOTE_RE = re.compile(r"[\u201C\u201D\"]([^\u201C\u201D\"]{6,})[\u201C\u201D\"]")
 HEDGE_RE = re.compile(
     r"\b(?:may|might|could|perhaps|possibly|likely|unlikely|suggests?|appears?|seems?|"
     r"about|approximately|roughly|nearly|almost|provided that|provided|unless|"

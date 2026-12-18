@@ -1,6 +1,6 @@
 ---
 name: write-human
-version: 3.3.0
+version: 3.4.0
 description: >-
   Rewrite an existing draft so it reads like a person wrote it, not a model: natural rhythm,
   real voice, concrete detail, and none of the tells AI detectors flag. Use whenever writing
@@ -54,6 +54,8 @@ Pick the mode before doing anything else.
 **Tier 1 — voice & readability (prompt-only).** The workflow below (steps 0–5). Use it when the goal is "read better / less AI-sounding", when no local base model is configured, or when detector evasion is not the point. Rules: `references/voice-rules.md`.
 
 **Tier 2 — tool-backed (HALO).** When the user explicitly wants to *minimize detector flags* and a local base model is available, do not write the final prose directly. Route with `tools/router.py`, sample continuations from the base model (`tools/base_sampler.py`), emit a pointer manifest, and assemble with `tools/splice.py`. Orchestrator instructions: `references/halo-prompting.md`. If the backend is not configured, fall back to Tier 1 and say so.
+
+**Human-in-the-loop (HITL).** When the goal is the win condition itself — fidelity 100% *and* no confident flag — and the author will do the final pass, use the HITL workflow: produce a faithful base plus variants, hand it off with the locked-claim checklist, the author edits in their own words, then verify fidelity and the edit trail. This is the only path to a reliable "no confident flag," because human-finished text is human text. Orchestrator: `tools/hitl.py`; instructions: `references/human-in-the-loop.md`.
 
 ## The one idea that makes this work
 
@@ -213,8 +215,9 @@ Read these as needed; they are not all loaded up front. Step 0 tells you which o
 - `references/voice-rules.md`: Tier 1 entry — the condensed voice/rhythm/rules for the prompt-only path. Loaded for Tier 1.
 - `references/lrm-patterns.md`: reasoning-model anti-patterns and treatment. Loaded when the draft came from a reasoning model.
 - `references/halo-prompting.md`: Tier 2 orchestrator instructions — the HALO procedure and the pointer-manifest format. Loaded for Tier 2.
+- `references/human-in-the-loop.md`: the human-in-the-loop workflow — when the author finishes the text, the only reliable path to "no confident flag." Loaded when the user will do the final edit.
 - `configs/halo_default.yaml`, `configs/hip_narrative.yaml`: sampler/copy-rate and HIP routing configs.
-- `tools/`: the HALO backend — `router.py` (route + backend check), `base_sampler.py` (raw-completion sampler, N candidates, span IDs), `splice.py` (pointer-tag splicer + copy-rate `p`), `claim_gate.py` (extract locked claims, verify fidelity), `lrm_strip.py` (LRM artifact stripper), `context_blend.py` (mixed-authorship context extractor), `evaluate.py` (fidelity + copy-rate + fluency harness).
+- `tools/`: the HALO backend — `router.py` (route + backend check), `base_sampler.py` (raw-completion sampler, N candidates, span IDs), `splice.py` (pointer-tag splicer + copy-rate `p`), `claim_gate.py` (extract locked claims, verify fidelity), `lrm_strip.py` (LRM artifact stripper), `context_blend.py` (mixed-authorship context extractor), `evaluate.py` (fidelity + copy-rate + fluency harness), `hitl.py` (human-in-the-loop: prepare the hand-off, then verify fidelity + edit trail).
 
 ## A compact example
 
